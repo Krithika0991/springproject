@@ -27,7 +27,9 @@ public class EmployeeController {
     @PostMapping
     public ResponseEntity<List<Employee>> addEmployees(@RequestBody List<Employee> employees) {
         loggerService.log("Success");
-        employees.forEach(employeeService::addEmployee);
+            if (!employees.isEmpty()) {
+                employees.forEach(employeeService::addEmployee);
+            }
 
         return new ResponseEntity<>(employees, HttpStatus.CREATED);
     }
